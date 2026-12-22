@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escenario vertical — Tierra al espacio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="marco-juego" aria-label="Prueba de escenario atmosférico">
+      <div id="menu-principal" class="menu-principal"><img src="assets/portada.png" alt="Portada del juego"><div class="menu-botones"><button id="iniciar-partida" type="button">Iniciar partida</button><button id="boton-multijugador" type="button">Multijugador</button></div></div>
+      <div id="menu-multijugador" class="menu-multijugador" hidden><img src="assets/portada_mul.png" alt="Portada multijugador"><div class="panel-multijugador"><h2>COOPERATIVO LOCAL</h2><div class="opciones-p jugadores"><button data-jugadores="2">2 Jugadores</button><button data-jugadores="3">3 Jugadores</button></div><div class="selector-j1"><span>Jugador 1</span><button data-j1="teclado">J1: Teclado</button><button data-j1="mando">J1: Mando 1</button></div><p id="estado-mandos">Mandos conectados: 0</p><p id="aviso-multijugador" role="status"></p><div><button id="iniciar-multijugador" type="button">Iniciar cooperativo</button><button id="volver-menu-multi" type="button">Volver</button></div></div></div>
+      <section class="zona-juego">
+        <canvas id="escenario" width="480" height="800">Tu navegador no soporta canvas.</canvas>
+        <button id="boton-pausa" class="boton-pausa" type="button" aria-label="Pausar">⏸</button>
+        <div id="overlay-pausa" class="overlay-pausa" hidden><div class="panel-pausa"><h2>PAUSA</h2><button id="boton-reanudar" type="button">Reanudar</button><button id="boton-menu" type="button">Volver al menú</button><label>Volumen de batalla <output id="volumen-valor">100%</output><input id="volumen-batalla" type="range" min="0" max="100" value="100"></label><label>Volumen de música <output id="volumen-musica-valor">70%</output><input id="volumen-musica" type="range" min="0" max="1" step="0.01" value="0.7"></label><label class="campo-codigo">Código<input id="codigo-inmortalidad" type="text" autocomplete="off" spellcheck="false" placeholder="Código"><small id="estado-codigo" role="status"></small></label></div></div>
+        <div id="overlay-victoria" class="overlay-victoria" hidden><div class="panel-victoria"><h1>¡VICTORIA!</h1><p>Centinela ha sido derrotado.</p><p id="victoria-datos"></p><div><button id="victoria-rejugar" type="button">Jugar de nuevo</button><button id="victoria-menu" type="button">Menú principal</button></div></div></div>
+      </section>
+    </main>
+    <script src="escenario.js?v=3"></script>
+    <script src="audio.js?v=4"></script>
+    <script src="gamepad.js?v=4"></script>
+    <script src="jugador.js?v=4"></script>
+    <script src="enemigos.js?v=4"></script>
+    <script src="main.js?v=3"></script>
+    <script>
+      const escenario = new Escenario(document.querySelector('#escenario'));
+      configurarMenuPrincipal(escenario);
+      const botonPausa = document.querySelector('#boton-pausa'), overlayPausa = document.querySelector('#overlay-pausa'), botonReanudar = document.querySelector('#boton-reanudar'), botonMenu = document.querySelector('#boton-menu'), volumenBatalla = document.querySelector('#volumen-batalla'), volumenValor = document.querySelector('#volumen-valor'), volumenMusica = document.querySelector('#volumen-musica'), volumenMusicaValor = document.querySelector('#volumen-musica-valor');
+      botonPausa.addEventListener('click', () => { window.audioFX?.reproducirClickUI(); escenario.alternarPausa(); });
+      botonReanudar.addEventListener('click', () => { window.audioFX?.reproducirClickUI(); escenario.reanudar(); });
+      botonMenu.addEventListener('click', () => { window.audioFX?.reproducirClickUI(); escenario.volverAlMenu(); });
+      volumenBatalla.addEventListener('input', e => { const porcentaje = Number(e.target.value); volumenValor.textContent = `${porcentaje}%`; window.audioFX?.setMasterVolume(porcentaje / 100); });
+      volumenMusica.addEventListener('input', e => { const valor = Number(e.target.value); volumenMusicaValor.textContent = `${Math.round(valor * 100)}%`; window.audioFX?.setVolumenMusica(valor); });
+      const overlayVictoria = document.querySelector('#overlay-victoria'), victoriaDatos = document.querySelector('#victoria-datos'), victoriaRejugar = document.querySelector('#victoria-rejugar'), victoriaMenu = document.querySelector('#victoria-menu');
+      escenario.configurarPausa({ boton: botonPausa, overlay: overlayPausa });
+      escenario.configurarVictoria({ overlay: overlayVictoria, datos: victoriaDatos });
+      victoriaRejugar.addEventListener('click', () => { window.audioFX?.reproducirClickUI(); if (escenario.modoJuego === 'multijugador') escenario.iniciarMultijugador(escenario.multiCantidad, escenario.multiJ1Teclado); else escenario.iniciarPartida(); });
+      victoriaMenu.addEventListener('click', () => { window.audioFX?.reproducirClickUI(); escenario.volverAlMenu(); });
+      escenario.iniciar();
+    </script>
+  </body>
+</html>

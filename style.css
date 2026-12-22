@@ -1,0 +1,51 @@
+:root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+* { box-sizing: border-box; }
+html, body { width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
+body { display: grid; place-items: center; background: #080b14; color: #c8d5e9; }
+.marco-juego { width: 100vw; height: 100vh; display: grid; place-items: center; padding: 0; }
+.zona-juego { position: relative; width: min(100vw, 60vh); height: min(100vh, 166.6667vw); aspect-ratio: 3 / 5; line-height: 0; overflow: hidden; }
+.menu-principal { position: fixed; inset: 0; z-index: 20; overflow: hidden; display: grid; place-items: end center; padding: 0 0 10vh; background: #050914; }
+.menu-principal[hidden] { display: none; }
+.menu-principal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.03); transform-origin: center; }
+.menu-principal button { position: relative; z-index: 1; padding: 11px 22px; border: 2px solid #b9edff; border-radius: 6px; background: #0b315ddd; color: #fff; font: bold 15px ui-monospace,monospace; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 18px #54d9ff88; }
+.menu-botones { position: relative; z-index: 1; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.menu-multijugador { position: fixed; inset: 0; z-index: 30; overflow: hidden; display: grid; place-items: center; background: #050914; }
+.menu-multijugador[hidden] { display: none; }
+.menu-multijugador > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.panel-multijugador { position: relative; z-index: 1; min-width: min(390px, calc(100vw - 32px)); padding: 24px; border: 1px solid #9bd9ff88; border-radius: 10px; background: #071225e8; box-shadow: 0 10px 35px #000b, 0 0 25px #42caff33; text-align: center; line-height: normal; }
+.panel-multijugador h2 { margin: 0 0 18px; color: #dff7ff; font: bold 18px ui-monospace,monospace; letter-spacing: .08em; }
+.panel-multijugador button { padding: 8px 12px; border: 1px solid #7196bb; border-radius: 5px; background: #102744e8; color: #e8f3ff; font: 12px ui-monospace,monospace; cursor: pointer; }
+.panel-multijugador button:hover, .panel-multijugador button.seleccionado { border-color: #76f2e4; background: #165461e8; box-shadow: 0 0 12px #54e7dd66; }
+.panel-multijugador button:disabled { cursor: not-allowed; opacity: .4; }
+.opciones-p, .selector-j1 { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.selector-j1 span { width: 100%; color: #a9bfd8; font: 11px ui-monospace,monospace; }
+#estado-mandos { margin: 16px 0 6px; color: #c8d5e9; font: 12px ui-monospace,monospace; }
+#aviso-multijugador { min-height: 30px; margin: 0 0 15px; color: #ffc978; font: 11px ui-monospace,monospace; }
+#aviso-multijugador.valido { color: #74e5a0; }
+.panel-multijugador > div:last-child { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.boton-pausa { position: absolute; top: 9px; right: 9px; z-index: 3; padding: 5px 8px; border: 1px solid #7893b8; border-radius: 5px; background: #07101dcc; color: #e8f2ff; font: 16px ui-monospace,monospace; cursor: pointer; line-height: 1; }
+.overlay-pausa { position: absolute; inset: 1px; z-index: 4; display: grid; place-items: center; background: #020610aa; line-height: normal; }
+.overlay-pausa[hidden] { display: none; }
+.panel-pausa { min-width: 220px; padding: 18px; border: 1px solid #96bef066; border-radius: 8px; background: #081020f5; box-shadow: 0 8px 30px #0009; text-align: center; }
+.panel-pausa h2 { margin: 0 0 14px; color: #dcecff; font: bold 18px ui-monospace,monospace; }
+.panel-pausa button { padding: 6px 12px; border: 1px solid #557da8; border-radius: 4px; background: #172942; color: #e8f2ff; cursor: pointer; }
+.panel-pausa button + button { margin-left: 6px; }
+.panel-pausa label { display: block; margin-top: 15px; color: #b8cbe3; font: 10px ui-monospace,monospace; }
+.panel-pausa output { display: block; margin: 5px 0; color: #72e5db; }
+.panel-pausa input { width: 170px; accent-color: #62d6cc; }
+.campo-codigo { margin-top: 12px !important; }
+.campo-codigo input[type="text"] { display: block; width: 170px; margin: 5px auto 0; padding: 5px 7px; border: 1px solid #557da8; border-radius: 4px; background: #050c18; color: #e8f2ff; font: 11px ui-monospace,monospace; outline: none; }
+.campo-codigo input[type="text"]:focus { border-color: #72e5db; box-shadow: 0 0 9px #62d6cc55; }
+.campo-codigo small { display: block; min-height: 14px; margin-top: 4px; color: #74e5a0; font: 10px ui-monospace,monospace; }
+.overlay-victoria { position: absolute; inset: 1px; z-index: 8; display: grid; place-items: center; background: radial-gradient(circle at center, #17285ddd, #020610ee 72%); line-height: normal; }
+.overlay-victoria[hidden] { display: none; }
+.panel-victoria { min-width: min(360px, calc(100% - 32px)); padding: 28px 24px; border: 1px solid #8beaffaa; border-radius: 10px; background: #071225f5; box-shadow: 0 0 34px #43dfff55, 0 14px 40px #000b; text-align: center; animation: victoriaEntrada .7s ease both; }
+.panel-victoria h1 { margin: 0 0 10px; color: #9ffcff; font: bold 30px ui-monospace,monospace; letter-spacing: .12em; text-shadow: 0 0 18px #62eaff; }
+.panel-victoria p { margin: 8px 0; color: #d6e9ff; font: 12px ui-monospace,monospace; }
+.panel-victoria #victoria-datos { color: #ffe27a; }
+.panel-victoria button { margin: 14px 4px 0; padding: 9px 13px; border: 1px solid #78ddeb; border-radius: 5px; background: #12304ae8; color: #effcff; font: bold 11px ui-monospace,monospace; cursor: pointer; }
+.panel-victoria button:hover { background: #1a5a69; box-shadow: 0 0 13px #62eaff66; }
+@keyframes victoriaEntrada { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; border: 1px solid #27334c; box-shadow: 0 0 35px #000b; background: #080b14; }
+.zona-juego.cooperativo { width: 100vw; height: 100vh; aspect-ratio: auto; }
+.zona-juego.cooperativo canvas { border: 0; box-shadow: none; image-rendering: auto; }
